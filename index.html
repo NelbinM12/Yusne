@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Disculpas</title>
+
+<style>
+    body {
+        font-family: 'Georgia', serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    .corazon {
+        position: fixed;
+        color: #ff4f81;
+        font-size: 25px;
+        animation: flotar 6s linear infinite;
+        opacity: 0.7;
+        z-index: 0;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(100vh) rotate(0deg); }
+        100% { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    h1 {
+        margin-top: 80px;
+        font-size: 36px;
+        color: #4a2c2a;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 2;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 22px;
+        cursor: pointer;
+        border: none;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        font-family: 'Georgia', serif;
+        position: relative;
+        z-index: 2;
+    }
+
+    #startBtn {
+        background-color: #ff4f81;
+        color: white;
+        margin-top: 20px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    }
+
+    #startBtn:hover {
+        transform: scale(1.05);
+    }
+
+    #carta {
+        width: 70%;
+        margin: 40px auto;
+        padding: 40px;
+        font-size: 20px;
+        background: #fffdf7;
+        border: 4px solid #d4b28c;
+        border-radius: 18px;
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.25);
+        background-size: cover;
+        display: none;
+        text-align: left;
+        line-height: 1.7;
+        animation: aparecer 0.8s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    #carta h2 {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 25px;
+        color: #6b4f3f;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    #pregunta {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    #siBtn {
+        background-color: #4CAF50;
+        color: white;
+        position: relative;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #noBtn {
+        background-color: #f44336;
+        color: white;
+        position: relative;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .firma {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 28px;
+        color: #6b4f3f;
+    }
+</style>
+</head>
+<body>
+
+<!-- Música -->
+<audio id="musica" src="Chayanne.mp3" preload="auto"></audio>
+
+<!-- Corazones flotando -->
+<script>
+    for (let i = 0; i < 15; i++) {
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(corazon);
+    }
+</script>
+
+<h1 id="titulo">Haz clic para ver algo importante</h1>
+<button id="startBtn">Haz clic aquí</button>
+
+<div id="carta">
+    <h2>Para mi amiguita…</h2>
+
+    <p style="text-indent: 40px;">
+        Disculpame por lo que pasó el otro día. Debí entregarte los auriculares, y realmente me disculpo
+        por eso, por mi actitud y por las molestias que te causé. No fue mi intención que eso generara
+        problemas, y lamento mucho que te haya afectado.
+    </p>
+
+    <p style="text-indent: 40px;">
+        Aprecio mucho nuestra amistad, y por eso quiero pedirte perdón. Me importas mucho.
+    </p>
+
+    <p class="firma">Con cariño,<br>Tu Amiguito <3</p>
+
+    <div id="pregunta">
+        <h2 style="color:#444;">¿Me podrías perdonar?</h2>
+        <button id="siBtn">Sí</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+    const startBtn = document.getElementById("startBtn");
+    const carta = document.getElementById("carta");
+    const titulo = document.getElementById("titulo");
+
+    const siBtn = document.getElementById("siBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    let siSize = 22;
+    let noSize = 22;
+
+    // Reproducir fragmento 1:04 → 1:40
+    startBtn.onclick = () => {
+        startBtn.style.display = "none";
+        titulo.style.display = "none";
+        carta.style.display = "block";
+
+        const musica = document.getElementById("musica");
+
+        musica.currentTime = 64; // 1:04
+        musica.play();
+
+        const detener = setInterval(() => {
+            if (musica.currentTime >= 100) { // 1:40
+                musica.pause();
+                clearInterval(detener);
+            }
+        }, 300);
+    };
+
+    // Botón No → Sí crece
+    noBtn.onclick = () => {
+        siSize += 25;
+        noSize -= 6;
+
+        siBtn.style.fontSize = siSize + "px";
+        siBtn.style.padding = (siSize/2) + "px " + (siSize) + "px";
+
+        noBtn.style.fontSize = noSize + "px";
+        noBtn.style.padding = (noSize/2) + "px " + (noSize) + "px";
+
+        siBtn.style.position = "absolute";
+        siBtn.style.left = "50%";
+        siBtn.style.top = "50%";
+        siBtn.style.transform = "translate(-50%, -50%)";
+
+        if (noSize <= 5) {
+            noBtn.style.opacity = "0";
+            noBtn.style.pointerEvents = "none";
+        }
+    };
+
+    // Botón Sí → Página final
+    siBtn.onclick = () => {
+        document.body.innerHTML = `
+            <div style="margin-top: 120px; font-family: Georgia; text-align: center;">
+                <h1 style="font-size: 45px; color:#4a2c2a;">Gracias por perdonarme ❤️</h1>
+                <p style="font-size: 26px; margin-top: 20px; color:#5a3d3a;">
+                    Te quiero mucho &lt;3<br>
+                    Eres demasiado importante para mí.
+                </p>
+            </div>
+        `;
+    };
+</script>
+
+</body>
+</html>
+
+
